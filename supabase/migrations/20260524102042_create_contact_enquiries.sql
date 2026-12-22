@@ -44,3 +44,8 @@ CREATE POLICY "Anyone can submit an enquiry"
     email IS NOT NULL AND email <> '' AND
     message IS NOT NULL AND message <> ''
   );
+
+-- Newer Supabase projects may not automatically grant table access to API roles.
+-- Without this, anonymous inserts fail with "permission denied for table contact_enquiries".
+-- RLS policies above still restrict what anon can actually insert.
+GRANT INSERT ON public.contact_enquiries TO anon;
